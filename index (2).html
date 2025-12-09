@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feira de TI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <div class="animated-bg">
+        <div class="circle circle1"></div>
+        <div class="circle circle2"></div>
+        <div class="circle circle3"></div>
+    </div>
+
+    <div class="grid-bg"></div>
+    <div class="particle-container" id="particles"></div>
+
+    <header id="header">
+        <nav>
+            <div class="logo">Feira de TI - Castelao</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#cargos">Cargos</a></li>
+                <li><a href="#cursos">Cursos</a></li>
+                <li><a href="#localizacao">Faculdades</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Feira de TI - Castelao</h1>
+            <p>Descubra as diversas carreiras em Tecnologia da Informação, conheça as oportunidades de formação em universidades públicas e privadas, e entenda como ingressar no mercado de trabalho tech.</p>
+            <a href="#cargos" class="cta-button">Conhecer Oportunidades</a>
+        </div>
+    </section>
+
+    <main id="main">
+        <section id="cargos" class="scroll-reveal">
+            <h2 class="section-title">Principais Cargos em TI</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">💻</div>
+                    <h3>Desenvolvedor Full Stack</h3>
+                    <p>Domínio completo do desenvolvimento web, desde interface até servidor e banco de dados.</p>
+                    <div class="card-salary">R$ 8.000 - R$ 18.000</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🤖</div>
+                    <h3>Engenheiro de IA</h3>
+                    <p>Desenvolve sistemas de inteligência artificial e machine learning para soluções inovadoras.</p>
+                    <div class="card-salary">R$ 12.000 - R$ 25.000</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">☁️</div>
+                    <h3>Arquiteto Cloud</h3>
+                    <p>Projeta e gerencia infraestruturas em nuvem escaláveis e seguras.</p>
+                    <div class="card-salary">R$ 15.000 - R$ 30.000</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cursos" class="scroll-reveal">
+            <h2 class="section-title">Cursos e Formações em TI</h2>
+            <div class="cards-grid">
+                <div class="course-card">
+                    <h3>🎓 Ciência da Computação</h3>
+                    <p>Graduação completa com fundamentos sólidos em programação, algoritmos e arquitetura de sistemas.</p>
+                    <div class="course-info">
+                        <strong>Como ingressar:</strong>
+                        <p>Universidades públicas: ENEM/SISU, Vestibular próprio ou Prouni</p>
+                        <p>Universidades privadas: ENEM, Vestibular ou Transferência</p>
+                    </div>
+                    <ul class="course-features">
+                        <li>Duração: 4 anos</li>
+                        <li>Presencial ou EAD</li>
+                        <li>Estágio obrigatório</li>
+                        <li>Base matemática forte</li>
+                    </ul>
+                    <button class="enroll-btn" onclick="openModal('modal-ciencia')">Ver Universidades</button>
+                </div>
+
+                <div class="course-card">
+                    <h3>⚡ Engenharia de Software</h3>
+                    <p>Formação focada em desenvolvimento de software, metodologias ágeis e gestão de projetos tecnológicos.</p>
+                    <div class="course-info">
+                        <strong>Como ingressar:</strong>
+                        <p>Universidades públicas: ENEM/SISU, Vestibular próprio</p>
+                        <p>Universidades privadas: ENEM, Vestibular, Prouni ou FIES</p>
+                    </div>
+                    <ul class="course-features">
+                        <li>Duração: 4-5 anos</li>
+                        <li>Foco em desenvolvimento</li>
+                        <li>Projetos práticos</li>
+                        <li>Mercado em alta demanda</li>
+                    </ul>
+                    <button class="enroll-btn" onclick="openModal('modal-engenharia')">Ver Universidades</button>
+                </div>
+
+                <div class="course-card">
+                    <h3>☁️ Sistemas de Informação</h3>
+                    <p>Curso que combina tecnologia com gestão, preparando para análise e desenvolvimento de sistemas empresariais.</p>
+                    <div class="course-info">
+                        <strong>Como ingressar:</strong>
+                        <p>Universidades públicas: ENEM/SISU, Vestibular próprio</p>
+                        <p>Universidades privadas: ENEM, Vestibular ou Prouni</p>
+                    </div>
+                    <ul class="course-features">
+                        <li>Duração: 4 anos</li>
+                        <li>Visão técnica e gerencial</li>
+                        <li>Mercado amplo</li>
+                        <li>Boa empregabilidade</li>
+                    </ul>
+                    <button class="enroll-btn" onclick="openModal('modal-sistemas')">Ver Universidades</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODAIS DOS CURSOS -->
+        <div id="modal-ciencia" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal('modal-ciencia')">&times;</span>
+                <h2 class="modal-title">Universidades - Ciência da Computação</h2>
+                <div class="opportunities-grid">
+                    <div class="opportunity-item">
+                        <h4>USP - Universidade de São Paulo</h4>
+                        <p><strong>Pública - Gratuita</strong></p>
+                        <p>Como entrar: ENEM/SISU ou Vestibular FUVEST</p>
+                        <p>Nota de corte: ~750-800 pontos (varia por campus)</p>
+                        <p>Nota 5 MEC - Top 1 América Latina</p>
+                    </div>
+                    <div class="opportunity-item">
+                        <h4>UNICAMP - Campinas</h4>
+                        <p><strong>Pública - Gratuita</strong></p>
+                        <p>Como entrar: Vestibular UNICAMP ou ENEM</p>
+                        <p>Nota de corte: ~750-800 pontos</p>
+                        <p>Referência mundial em pesquisa tecnológica</p>
+                    </div>
+                    <div class="opportunity-item">
+                        <h4>UFMG - Belo Horizonte</h4>
+                        <p><strong>Pública - Gratuita</strong></p>
+                        <p>Como entrar: ENEM/SISU</p>
+                        <p>Nota de corte: ~720-780 pontos</p>
+                        <p>Excelência em Ciência da Computação</p>
+                    </div>
+                    <div class="opportunity-item">
+                        <h4>UFSC - Florianópolis</h4>
+                        <p><strong>Pública - Gratuita</strong></p>
+                        <p>Como entrar: ENEM/SISU ou Vestibular próprio</p>
+                        <p>Nota de corte: ~700-750 pontos</p>
+                        <p>Polo tecnológico - Vale do Silício brasileiro</p>
+                    </div>
+                    <div class="opportunity-item">
+                        <h4>PUC-Rio</h4>
+                        <p><strong>Privada</strong></p>
+                        <p>Como entrar: Vestibular PUC-Rio, ENEM ou Prouni</p>
+                        <p>Bolsa: Prouni (100% ou 50%) para quem se enquadra</p>
+                        <p>Pioneira em Informática no Brasil</p>
+                    </div>
+                    <div class="opportunity-item">
+                        <h4>Mackenzie - São Paulo</h4>
+                        <p><strong>Privada</strong></p>
+                        <p>Como entrar: Vestibular Mackenzie, ENEM ou Prouni</p>
+                        <p>Bolsa: Prouni, FIES ou bolsas próprias</p>
+                        <p>Infraestrutura moderna e reconhecida</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-engenharia" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal('modal-engenharia')">&times;</span>
+                <h2 class="modal-title">Universidades - Engenharia de Software</h2>
+                <div class="opportunities-grid">
+                    <div class="opportunity-item">
+                        <h4>USP - São Carlos</h4>
+                        <p><strong>Pública - Gratuita</strong></p>
+                        <p>Como entrar: ENEM/SISU ou Vestibular FUVEST</p>
+                        <p>Nota de corte: ~750-800 pontos</p>
+                        <p>Excelência em engenharia e tecnologia</p>
+                    </div>
+                    <div class="opportunity-item">
+                        <h4>UFMG</h4>
+                        <p><strong>Pública - Gratuita</strong></p>
+                        <p>Como entrar: ENEM/SISU</p>
+                        <p>Nota de corte: ~720-780 pontos</p>
+                        <p>Curso bem estruturado e reconhecido</p>
+                    </div>
+                    <div class="opportunity-item">
+                        <h4>UNB - Brasília</h4>
+                        <p><strong>Pública - Gratuita</strong></p>
+                        <p>Como entrar: ENEM/SISU ou PAS</p>
+                        <p>Nota de corte: ~700-750 pontos</p>
+                        <p>Boa infraestrutura e corpo docente qualificado</p>
+                    </div>
+                    <div class="opportunity-item">
+                        <h4>PUC-Rio</h4>
+                        <p><strong>Privada</strong></p>
+                        <p>Como entrar: Vestibular PUC-Rio, ENEM ou Prouni</p>
+                        <p>Bolsa: Prouni disponível</p>
+                        <p>Tradição e qualidade em engenharia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-sistemas" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal('modal-sistemas')">&times;</span>
+                <h2 class="modal-title">Universidades - Sistemas de Informação</h2>
+                <div class="opportunities-grid">
+                    <div class="opportunity-item">
+                        <h4>USP - São Paulo</h4>
+                        <p><strong>Pública - Gratuita</strong></p>
+                        <p>Como entrar: ENEM/SISU ou Vestibular FUVEST</p>
+                        <p>Nota de corte: ~720-780 pontos</p>
+                        <p>Excelência acadêmica</p>
+                    </div>
+                    <div class="opportunity-item">
+                        <h4>UFMG</h4>
+                        <p><strong>Pública - Gratuita</strong></p>
+                        <p>Como entrar: ENEM/SISU</p>
+                        <p>Nota de corte: ~700-750 pontos</p>
+                        <p>Boa empregabilidade</p>
+                    </div>
+                    <div class="opportunity-item">
+                        <h4>UFSC</h4>
+                        <p><strong>Pública - Gratuita</strong></p>
+                        <p>Como entrar: ENEM/SISU</p>
+                        <p>Nota de corte: ~680-730 pontos</p>
+                        <p>Polo tecnológico em expansão</p>
+                    </div>
+                    <div class="opportunity-item">
+                        <h4>PUC-MG</h4>
+                        <p><strong>Privada</strong></p>
+                        <p>Como entrar: Vestibular, ENEM ou Prouni</p>
+                        <p>Bolsa: Prouni e FIES disponíveis</p>
+                        <p>Reconhecida regionalmente</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Localização com Mapa Real -->
+        <section id="localizacao" class="scroll-reveal">
+            <h2 class="section-title">Faculdades de TI no Brasil</h2>
+            <p style="text-align:center;color:var(--gray);margin-bottom:2rem;font-size:1.2rem;">
+                Principais universidades com cursos de Tecnologia da Informação
+            </p>
+
+            <div class="location-sidebar">
+                <div class="card">
+                    <h3 style="color:var(--primary)">🎓 USP - São Paulo</h3>
+                    <p><strong>Pública - Gratuita</strong></p>
+                    <p>Como entrar: ENEM/SISU ou Vestibular FUVEST</p>
+                    <p>Nota de corte: ~750-800 pontos</p>
+                    <p>Melhor da América Latina em Computação</p>
+                </div>
+                <div class="card">
+                    <h3 style="color:var(--primary)">🎓 UNICAMP - Campinas</h3>
+                    <p><strong>Pública - Gratuita</strong></p>
+                    <p>Como entrar: Vestibular UNICAMP ou ENEM</p>
+                    <p>Nota de corte: ~750-800 pontos</p>
+                    <p>Referência mundial em pesquisa tecnológica</p>
+                </div>
+                <div class="card">
+                    <h3 style="color:var(--primary)">🎓 UFMG - Belo Horizonte</h3>
+                    <p><strong>Pública - Gratuita</strong></p>
+                    <p>Como entrar: ENEM/SISU</p>
+                    <p>Nota de corte: ~720-780 pontos</p>
+                    <p>Excelência em Ciência da Computação</p>
+                </div>
+                <div class="card">
+                    <h3 style="color:var(--primary)">🎓 ITA - São José dos Campos</h3>
+                    <p><strong>Pública - Gratuita</strong></p>
+                    <p>Como entrar: Vestibular ITA (muito concorrido)</p>
+                    <p>Nota de corte: Muito alta - Elite</p>
+                    <p>Instituto Tecnológico de Aeronáutica - Elite em engenharia</p>
+                </div>
+                <div class="card">
+                    <h3 style="color:var(--primary)">🎓 PUC-Rio</h3>
+                    <p><strong>Privada</strong></p>
+                    <p>Como entrar: Vestibular, ENEM ou Prouni</p>
+                    <p>Bolsa: Prouni disponível</p>
+                    <p>Pioneira em Informática no Brasil</p>
+                </div>
+                <div class="card">
+                    <h3 style="color:var(--primary)">🎓 UFSC - Florianópolis</h3>
+                    <p><strong>Pública - Gratuita</strong></p>
+                    <p>Como entrar: ENEM/SISU ou Vestibular próprio</p>
+                    <p>Nota de corte: ~700-750 pontos</p>
+                    <p>Vale do Silício brasileiro - Polo tecnológico</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem; padding: 2rem; background: rgba(0, 245, 255, 0.05); border-radius: 20px; border: 1px solid rgba(0, 245, 255, 0.2);">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem; text-align: center; font-size: 2rem;">📋 Como Ingressar em Universidades Públicas</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <div>
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">ENEM/SISU</h4>
+                        <p style="color: var(--gray); line-height: 1.8;">
+                            O SISU (Sistema de Seleção Unificada) utiliza a nota do ENEM para seleção. 
+                            Você precisa fazer o ENEM e depois se inscrever no SISU com suas notas. 
+                            As inscrições acontecem duas vezes por ano (janeiro e junho).
+                        </p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">Vestibular Próprio</h4>
+                        <p style="color: var(--gray); line-height: 1.8;">
+                            Muitas universidades públicas têm seus próprios vestibulares (FUVEST para USP, 
+                            UNICAMP, etc.). É necessário se inscrever diretamente no site da universidade 
+                            e fazer a prova no período determinado.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">Prouni (Privadas)</h4>
+                        <p style="color: var(--gray); line-height: 1.8;">
+                            Para universidades privadas, o Prouni oferece bolsas de 50% ou 100% baseadas 
+                            na nota do ENEM. É necessário se enquadrar nos critérios de renda familiar 
+                            e ter feito o ENEM do ano anterior.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUESTIONÁRIO INTELIGENTE -->
+        <section class="quiz-container scroll-reveal">
+            <h2 class="quiz-title">🎯 Descubra Seu Perfil em TI</h2>
+            <p style="text-align:center;color:var(--gray);margin-bottom:3rem;font-size:1.1rem;">
+                Responda 6 perguntas e saiba se você é Front-end, Back-end ou Full-Stack
+            </p>
+
+            <form id="techQuiz">
+                <div class="question">
+                    <h3>1. O que mais te atrai?</h3>
+                    <label class="option">
+                        <input type="radio" name="q1" value="front"> 
+                        Criar interfaces bonitas e interativas
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="back"> 
+                        Resolver lógica complexa e otimização
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="full"> 
+                        Fazer o sistema completo do zero
+                    </label>
+                </div>
+
+                <div class="question">
+                    <h3>2. Qual ferramenta te anima mais?</h3>
+                    <label class="option">
+                        <input type="radio" name="q2" value="front"> 
+                        Figma / React / Tailwind
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="back"> 
+                        Banco de dados / APIs / Docker
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="full"> 
+                        Stack completa: React + Node + DB
+                    </label>
+                </div>
+
+                <div class="question">
+                    <h3>3. Você prefere ver o resultado visual ou a lógica por trás?</h3>
+                    <label class="option">
+                        <input type="radio" name="q3" value="front"> 
+                        Visual imediatamente na tela
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="back"> 
+                        Lógica, performance e segurança
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="full"> 
+                        Ambos são importantes
+                    </label>
+                </div>
+
+                <div class="question">
+                    <h3>4. Sonha em trabalhar com:</h3>
+                    <label class="option">
+                        <input type="radio" name="q4" value="front"> 
+                        UX/UI design e animações
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="back"> 
+                        Cloud, infraestrutura e segurança
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="full"> 
+                        Projetos completos e arquitetura
+                    </label>
+                </div>
+
+                <div class="question">
+                    <h3>5. Quando vê um site bonito, pensa:</h3>
+                    <label class="option">
+                        <input type="radio" name="q5" value="front"> 
+                        "Quero fazer um design assim!"
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="back"> 
+                        "Como funciona a arquitetura?"
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="full"> 
+                        "Quero construir tudo isso"
+                    </label>
+                </div>
+
+                <div class="question">
+                    <h3>6. Qual stack te empolga?</h3>
+                    <label class="option">
+                        <input type="radio" name="q6" value="front"> 
+                        React + TypeScript + Tailwind
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="back"> 
+                        Node.js + PostgreSQL + Redis
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="full"> 
+                        MERN Stack / Next.js Full Stack
+                    </label>
+                </div>
+
+                <div style="text-align:center;margin-top:3rem;">
+                    <button type="button" class="cta-button" onclick="calcularResultado()">
+                        Ver Meu Perfil 🚀
+                    </button>
+                </div>
+            </form>
+
+            <div id="quizResult" class="quiz-result" style="display:none;">
+                <h2 class="result-title" id="resultTitle"></h2>
+                <p id="resultDescription" style="font-size:1.2rem;margin:1.5rem 0;"></p>
+                <div style="margin-top:2rem;background:rgba(0,0,0,0.3);padding:2rem;border-radius:15px;" id="recommendedCourses"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div style="max-width:1400px;margin:0 auto;padding:2rem;">
+            <div class="logo" style="margin-bottom:1.5rem;font-size:2.5rem;">Feira de TI - Castelao</div>
+            <p style="color:var(--gray);font-size:1.1rem;margin-bottom:1rem;">
+                Informações sobre carreiras, universidades e oportunidades em Tecnologia da Informação
+            </p>
+            <p style="color:var(--gray);">&copy; 2025 Feira de TI - Castelao.</p>
+             <p>&copy; 2025 PedroHe13 Portfólio. Todos os direitos reservados.</p>
+        <a href="https://github.com/PedroHe13" target="_blank" rel="noopener noreferrer" style="color: white; font-size: 24px; margin-top: 10px; display: inline-block;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
